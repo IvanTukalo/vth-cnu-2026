@@ -1,0 +1,4 @@
+micronaut:
+  server:
+    port: -1        # random free port for tests; avoids BindException when @MicronautTest classes run in parallel
+
