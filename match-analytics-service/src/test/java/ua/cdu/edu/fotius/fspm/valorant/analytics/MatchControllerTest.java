@@ -2,6 +2,7 @@ package ua.cdu.edu.fotius.fspm.valorant.analytics;
 
 import ua.cdu.edu.fotius.fspm.valorant.analytics.infrastructure.client.RankCalculatorClient;
 import ua.cdu.edu.fotius.fspm.valorant.analytics.infrastructure.client.RosterServiceClient;
+import ua.cdu.edu.fotius.fspm.valorant.analytics.infrastructure.rest.HealthController;
 import ua.cdu.edu.fotius.fspm.valorant.analytics.infrastructure.rest.MatchController;
 import io.micronaut.http.HttpRequest;
 import io.micronaut.http.HttpStatus;
@@ -189,5 +190,18 @@ class MatchControllerTest {
 
         assertEquals(HttpStatus.OK, res.getStatus());
         assertNotNull(res.body());
+    }
+
+    @Test
+    @DisplayName("GIVEN GET /api/v1/health WHEN requested THEN returns 200 OK with DB status UP")
+    void testHealthEndpointReturns200() {
+        var req = HttpRequest.GET("/api/v1/health");
+        var res = client.toBlocking().exchange(req, HealthController.HealthResponse.class);
+
+        assertEquals(HttpStatus.OK, res.getStatus());
+        assertNotNull(res.body());
+        assertEquals("UP", res.body().status());
+        assertEquals("match-analytics-service", res.body().service());
+        assertEquals("UP", res.body().database());
     }
 }

@@ -10,6 +10,7 @@ import jakarta.inject.Inject;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import ua.cdu.edu.fotius.fspm.valorant.rank.infrastructure.rest.HealthController;
 import ua.cdu.edu.fotius.fspm.valorant.rank.infrastructure.rest.RankController;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -44,6 +45,20 @@ class RankCalculatorBDDTest {
             var ex = assertThrows(HttpClientResponseException.class,
                     () -> client.toBlocking().exchange(req, String.class));
             assertEquals(HttpStatus.BAD_REQUEST, ex.getStatus());
+        }
+
+        @Test
+        @DisplayName("WHEN GET /api/v1/health is called THEN returns 200 OK with status UP")
+        void testHealthEndpointReturns200() {
+            var res = client.toBlocking().exchange(
+                HttpRequest.GET("/api/v1/health"),
+                HealthController.HealthResponse.class
+            );
+            assertEquals(HttpStatus.OK, res.getStatus());
+            assertNotNull(res.body());
+            assertEquals("UP", res.body().status());
+            assertEquals("rank-calculator-service", res.body().service());
+            assertEquals("NONE", res.body().database());
         }
     }
 }
