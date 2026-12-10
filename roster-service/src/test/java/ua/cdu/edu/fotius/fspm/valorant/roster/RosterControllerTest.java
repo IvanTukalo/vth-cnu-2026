@@ -462,7 +462,7 @@ class RosterControllerTest {
             addDefaultTwoMembers(token, TEST_ROSTER_ID);
 
             var req = HttpRequest.PUT("/api/v1/rosters/" + TEST_ROSTER_ID + "/captain",
-                    new RosterController.TransferCaptainRequest("p-002"))
+                    new RosterController.TransferCaptainRequest("p-001"))
                 .header("X-Player-Id", "p-002")
                 .header("Authorization", "Bearer " + token);
 
